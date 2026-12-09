@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CaregiverPause — Burnout Check-In &amp; Recharge Planner</title>
+  <meta name="description" content="Private, browser-only caregiver burnout self-check and 15-minute daily recharge planner." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CaregiverPause" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f4f6fa; color: #0f172a; }
+    @media (max-width: 640px) { input, select { font-size: 16px !important; } }
+    @media print { .no-print { display: none !important; } body { background: #fff !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-[#0f172a] text-white border-b border-slate-800 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="data:image/jpeg;base64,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" alt="CaregiverPause Logo" class="w-11 h-11 rounded-xl object-cover bg-white p-0.5 shrink-0" />
+        <div>
+          <div class="flex items-center gap-2"><h1 class="font-extrabold text-lg sm:text-xl">CaregiverPause</h1><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30">Wellness</span></div>
+          <p class="text-xs text-slate-300">Parent &amp; Caregiver Burnout Check-In &amp; Micro-Break Planner</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="loadDemo()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs cursor-pointer"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Demo</button>
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs cursor-pointer"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-amber-50 border-b border-amber-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-start gap-2.5">
+      <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+      <p class="text-xs text-amber-950"><strong>Self-Reflection Tool Only — Not Medical Advice:</strong> If caregiving stress feels unmanageable, reach out to a healthcare provider or call/text <strong>988</strong>. Data stays in your browser.</p>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+      <h2 class="font-bold text-base text-slate-900">Weekly Load Check-In</h2>
+      <div class="space-y-3">
+        <div><label class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><span>Stress / Exhaustion Level</span><span id="lbl-stress">3/5</span></label><input id="s-stress" type="range" min="1" max="5" value="3" oninput="updateLoad()" class="w-full accent-teal-600" /></div>
+        <div><label class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><span>Sleep Quality</span><span id="lbl-sleep">3/5</span></label><input id="s-sleep" type="range" min="1" max="5" value="3" oninput="updateLoad()" class="w-full accent-teal-600" /></div>
+        <div><label class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><span>Support Received This Week</span><span id="lbl-support">3/5</span></label><input id="s-support" type="range" min="1" max="5" value="3" oninput="updateLoad()" class="w-full accent-teal-600" /></div>
+      </div>
+      <div id="burnout-box" class="p-3.5 rounded-xl border text-xs leading-relaxed"></div>
+    </section>
+
+    <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+      <h2 class="font-bold text-base text-slate-900">15-Minute Daily Recharge Menu</h2>
+      <form onsubmit="addBreak(event)" class="flex gap-2 no-print">
+        <input id="b-title" type="text" required placeholder="Add a realistic 15-min break (e.g., quiet tea on porch)" class="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm" />
+        <button type="submit" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold cursor-pointer">Add</button>
+      </form>
+      <div id="breaks-list" class="space-y-2"></div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-200/80 border-t border-slate-300/80 py-4 px-4 sm:px-6 text-xs text-slate-600">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-2">
+      <p><strong class="text-slate-800">Privacy &amp; Disclaimer:</strong> Self-reflection tool only; not therapy or medical care. All data stays locally in your browser.</p>
+      <span class="text-[11px] text-slate-500 font-medium">CaregiverPause</span>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'caregiverpause_v1';
+    let state = { stress: 3, sleep: 3, support: 3, breaks: [
+      { id: 'b1', text: '15-min walk outside without phone', done: false },
+      { id: 'b2', text: 'Ask partner/family for 30-min coverage on Saturday', done: false }
+    ]};
+    try { const r = localStorage.getItem(STORAGE_KEY); if (r) state = { ...state, ...JSON.parse(r) }; } catch (e) {}
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function updateLoad() {
+      state.stress = Number(document.getElementById('s-stress').value);
+      state.sleep = Number(document.getElementById('s-sleep').value);
+      state.support = Number(document.getElementById('s-support').value);
+      saveState(); renderLoad();
+    }
+    function renderLoad() {
+      document.getElementById('s-stress').value = state.stress;
+      document.getElementById('s-sleep').value = state.sleep;
+      document.getElementById('s-support').value = state.support;
+      document.getElementById('lbl-stress').textContent = `${state.stress}/5`;
+      document.getElementById('lbl-sleep').textContent = `${state.sleep}/5`;
+      document.getElementById('lbl-support').textContent = `${state.support}/5`;
+      const score = state.stress + (6 - state.sleep) + (6 - state.support);
+      const box = document.getElementById('burnout-box');
+      if (score >= 11) {
+        box.className = 'p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-xs leading-relaxed';
+        box.innerHTML = '<strong>High Caregiver Load:</strong> Your tank is running low. Prioritize one respite ask or a 15-minute reset today, and consider leaning on a trusted friend or counselor.';
+      } else if (score >= 8) {
+        box.className = 'p-3.5 rounded-xl border border-amber-200 bg-amber-50 text-amber-950 text-xs leading-relaxed';
+        box.innerHTML = '<strong>Moderate Load:</strong> Protect your sleep window tonight and check off one small recharge break.';
+      } else {
+        box.className = 'p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs leading-relaxed';
+        box.innerHTML = '<strong>Steady Balance:</strong> Keep protecting your small daily pauses and support network.';
+      }
+    }
+    function addBreak(e) {
+      e.preventDefault();
+      const inp = document.getElementById('b-title');
+      state.breaks.push({ id: 'cp_' + Date.now(), text: inp.value.trim(), done: false });
+      inp.value = ''; saveState(); renderBreaks();
+    }
+    function toggleBreak(id) { const b = state.breaks.find(x => x.id === id); if (b) b.done = !b.done; saveState(); renderBreaks(); }
+    function delBreak(id) { state.breaks = state.breaks.filter(x => x.id !== id); saveState(); renderBreaks(); }
+    function renderBreaks() {
+      document.getElementById('breaks-list').innerHTML = state.breaks.map(b => `
+        <div class="p-3 rounded-xl border flex items-center justify-between gap-2 ${b.done ? 'bg-emerald-50 border-emerald-300' : 'bg-slate-50 border-slate-200'}">
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+            <input type="checkbox" ${b.done ? 'checked' : ''} onchange="toggleBreak('${b.id}')" class="w-4 h-4 accent-teal-600" />
+            <span class="text-xs sm:text-sm font-medium ${b.done ? 'line-through text-slate-400' : 'text-slate-900'}">${esc(b.text)}</span>
+          </label>
+          <button type="button" onclick="delBreak('${b.id}')" class="no-print text-slate-400 hover:text-rose-600 cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+    function loadDemo() {
+      state = { stress: 4, sleep: 2, support: 2, breaks: [
+        { id: 'd1', text: '15-min quiet tea before school pickup', done: true },
+        { id: 'd2', text: 'Text Grandma to cover Thursday 4–5 PM', done: false },
+        { id: 'd3', text: 'Screens off by 10:00 PM tonight', done: false }
+      ]};
+      saveState(); renderLoad(); renderBreaks();
+    }
+    renderLoad(); renderBreaks();
+  </script>
+</body>
+</html>
